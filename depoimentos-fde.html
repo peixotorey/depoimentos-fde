@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Depoimentos · Formação Doces Exclusivos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rosa:#c97b9e;--rosa-hover:#b8688d;--rosa-claro:#f7eef3;--rosa-borda:#edcfdf;
+  --lilas:#9b72b0;--lilas-claro:#f2ecf8;--lilas-borda:#dccfeb;
+  --texto:#2a1f26;--texto-suave:#7a6475;--texto-hint:#b09aaa;
+  --borda:#e8dce4;--fundo:#fdf8fb;--branco:#ffffff;
+  --shadow-hover:0 12px 36px rgba(155,114,176,.18);
+  --admin-bg:#1e1520;--admin-surface:#2d2030;--admin-borda:#3d2d45;
+  --admin-texto:#f0e8f4;--admin-suave:#9e8aaa;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--fundo);color:var(--texto);min-height:100vh}
+.hidden{display:none!important}
+
+/* MODE BAR */
+#mode-bar{
+  position:fixed;top:0;right:0;z-index:1000;
+  display:flex;background:var(--branco);
+  border-bottom-left-radius:10px;border:1px solid var(--borda);
+  border-top:none;border-right:none;overflow:hidden;
+}
+#mode-bar button{
+  font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;
+  border:none;cursor:pointer;background:transparent;color:var(--texto-suave);
+  transition:background .15s,color .15s;
+}
+#mode-bar button.active{background:var(--rosa);color:#fff}
+#mode-bar button:hover:not(.active){background:var(--rosa-claro)}
+
+/* ══ VIEW PÚBLICA ═══════════════════════ */
+#view-page{display:block}
+.hero{text-align:center;padding:5rem 1.5rem 3rem;position:relative;overflow:hidden}
+.hero::before{
+  content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);
+  width:600px;height:600px;
+  background:radial-gradient(ellipse,rgba(201,123,158,.10) 0%,transparent 65%);
+  pointer-events:none;
+}
+.eyebrow{
+  display:inline-block;font-size:10.5px;font-weight:500;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--rosa);border:1px solid var(--rosa-borda);
+  border-radius:20px;padding:4px 14px;margin-bottom:1.25rem;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,5vw,3.4rem);font-weight:500;line-height:1.15;
+  color:var(--texto);margin-bottom:1rem;
+}
+.hero h1 em{font-style:italic;color:var(--lilas)}
+.hero-desc{
+  font-size:15px;font-weight:300;color:var(--texto-suave);
+  max-width:480px;margin:0 auto 2.5rem;line-height:1.7;
+}
+.ornament{display:flex;align-items:center;justify-content:center;gap:14px}
+.ornament-line{display:block;height:1px;width:70px;background:var(--borda)}
+.ornament svg{opacity:.45;color:var(--rosa)}
+
+.grid-section{max-width:1080px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.empty-state{grid-column:1/-1;text-align:center;padding:4rem 1rem;color:var(--texto-suave);font-size:15px;font-weight:300}
+
+.card{
+  background:var(--branco);border:1px solid var(--borda);border-radius:16px;
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease;
+  animation:fadeUp .5s ease both;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.media-wrap{position:relative;padding-bottom:56.25%;background:linear-gradient(135deg,#f0e6ec,#ede0f2);overflow:hidden}
+.media-wrap iframe,.media-wrap img{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.media-wrap img{object-fit:cover}
+.media-tag{
+  position:absolute;top:8px;left:8px;z-index:2;
+  font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  background:rgba(255,255,255,.9);color:var(--texto-suave);
+  border-radius:6px;padding:3px 8px;
+}
+
+.card-body{padding:1.1rem 1.25rem 1.4rem;flex:1;display:flex;flex-direction:column;gap:8px}
+.card-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.badge-fde{font-size:10.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;background:var(--lilas-claro);color:var(--lilas);border-radius:20px;padding:3px 10px}
+.badge-local{font-size:11px;color:var(--texto-hint);font-weight:300}
+.card-nome{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--texto);line-height:1.2}
+.card-resumo{font-size:13px;font-weight:300;color:var(--texto-suave);line-height:1.65;border-left:2px solid var(--rosa-claro);padding-left:10px;margin-top:2px}
+
+footer{text-align:center;padding:2rem 1rem 3rem;border-top:1px solid var(--borda)}
+footer p{font-size:12px;font-weight:300;color:var(--texto-hint);letter-spacing:.05em}
+
+/* ══ ADMIN ══════════════════════════════ */
+#admin-page{display:none;background:var(--admin-bg);min-height:100vh;color:var(--admin-texto)}
+
+#admin-login{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem}
+.login-card{
+  background:var(--admin-surface);border:1px solid var(--admin-borda);border-radius:16px;
+  padding:2.5rem;width:100%;max-width:360px;text-align:center;
+}
+.login-card h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:500;color:var(--admin-texto);margin-bottom:.5rem}
+.login-card p{font-size:13px;color:var(--admin-suave);margin-bottom:2rem}
+.login-card input{
+  width:100%;background:#130f17;border:1px solid var(--admin-borda);border-radius:8px;
+  padding:10px 14px;color:var(--admin-texto);font-family:'DM Sans',sans-serif;font-size:14px;
+  margin-bottom:12px;outline:none;transition:border-color .15s;
+}
+.login-card input:focus{border-color:var(--rosa)}
+.btn-login{
+  width:100%;background:var(--rosa);color:#fff;border:none;border-radius:8px;
+  padding:11px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;
+  cursor:pointer;transition:background .15s;
+}
+.btn-login:hover{background:var(--rosa-hover)}
+.login-error{font-size:12px;color:#e07070;margin-top:8px}
+
+#admin-panel{display:none}
+.admin-header{
+  background:var(--admin-surface);border-bottom:1px solid var(--admin-borda);
+  padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:100;
+}
+.admin-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;color:var(--admin-texto)}
+.admin-logo em{font-style:italic;color:var(--rosa)}
+.header-actions{display:flex;gap:8px}
+.btn{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:8px 16px;border-radius:8px;border:none;cursor:pointer;transition:background .15s}
+.btn-primary{background:var(--rosa);color:#fff}
+.btn-primary:hover{background:var(--rosa-hover)}
+.btn-ghost{background:transparent;color:var(--admin-suave);border:1px solid var(--admin-borda)}
+.btn-ghost:hover{background:var(--admin-borda);color:var(--admin-texto)}
+.btn-danger{background:transparent;color:#e07070;border:1px solid #4a2020}
+.btn-danger:hover{background:#4a2020;color:#ffaaaa}
+.btn-sm{padding:5px 11px;font-size:12px}
+
+.admin-body{max-width:900px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.section-label{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--admin-suave);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--admin-borda)}
+
+.form-card{background:var(--admin-surface);border:1px solid var(--admin-borda);border-radius:14px;padding:1.5rem;margin-bottom:2rem}
+.form-card h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--admin-texto);margin-bottom:1.25rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.frow.full{grid-template-columns:1fr}
+.fgroup{display:flex;flex-direction:column;gap:5px}
+.fgroup label{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--admin-suave)}
+.fgroup input,.fgroup textarea{
+  background:#130f17;border:1px solid var(--admin-borda);border-radius:8px;
+  padding:9px 12px;color:var(--admin-texto);font-family:'DM Sans',sans-serif;font-size:13px;
+  outline:none;transition:border-color .15s;
+}
+.fgroup input:focus,.fgroup textarea:focus{border-color:var(--rosa)}
+.fgroup textarea{resize:vertical;min-height:72px;line-height:1.55}
+.field-hint{font-size:11px;color:var(--admin-suave);margin-top:3px}
+.toggle-row{display:flex;background:#130f17;border:1px solid var(--admin-borda);border-radius:8px;overflow:hidden}
+.toggle-row button{
+  flex:1;padding:8px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;
+  border:none;cursor:pointer;background:transparent;color:var(--admin-suave);
+  transition:background .15s,color .15s;
+}
+.toggle-row button.active{background:var(--rosa);color:#fff}
+.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:1.25rem}
+
+.admin-list{display:flex;flex-direction:column;gap:10px}
+.admin-item{
+  background:var(--admin-surface);border:1px solid var(--admin-borda);border-radius:12px;
+  padding:1rem 1.25rem;display:flex;align-items:center;gap:14px;
+}
+.item-thumb{
+  width:80px;height:52px;border-radius:8px;flex-shrink:0;
+  background:linear-gradient(135deg,#3d2d45,#2d2030);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.item-thumb img{width:100%;height:100%;object-fit:cover}
+.item-thumb svg{opacity:.4;color:var(--rosa)}
+.item-info{flex:1;min-width:0}
+.item-name{font-weight:500;font-size:14px;color:var(--admin-texto);margin-bottom:3px}
+.item-meta{font-size:12px;color:var(--admin-suave);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.meta-tag{background:#130f17;border:1px solid var(--admin-borda);border-radius:5px;padding:1px 7px;font-size:11px}
+.item-actions{display:flex;gap:6px;flex-shrink:0}
+
+/* MODAL */
+#modal-bg{
+  display:none;position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,.72);
+  align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto;
+}
+#modal-bg.open{display:flex}
+#modal{
+  background:var(--admin-surface);border:1px solid var(--admin-borda);border-radius:16px;
+  width:100%;max-width:580px;padding:1.75rem;position:relative;margin:auto;
+}
+#modal h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--admin-texto);margin-bottom:1.25rem}
+.modal-close{position:absolute;top:1rem;right:1rem;background:transparent;border:none;color:var(--admin-suave);font-size:20px;cursor:pointer;padding:4px 8px;line-height:1}
+.modal-close:hover{color:var(--admin-texto)}
+
+/* TOAST */
+#toast{
+  position:fixed;bottom:1.5rem;left:50%;
+  transform:translateX(-50%) translateY(60px);
+  background:#2d7a5f;color:#fff;font-size:13px;font-weight:500;
+  padding:10px 22px;border-radius:8px;z-index:9999;
+  transition:transform .25s,opacity .25s;opacity:0;pointer-events:none;
+}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+@media(max-width:600px){
+  .frow{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .hero{padding:4rem 1rem 2.5rem}
+  .admin-item{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div id="mode-bar">
+  <button id="btn-view" class="active" onclick="setMode('view')">Ver página</button>
+  <button id="btn-admin" onclick="setMode('admin')">Admin</button>
+</div>
+
+<!-- ════════════════════════════════
+     VIEW PÚBLICA
+════════════════════════════════ -->
+<div id="view-page">
+  <header class="hero">
+    <span class="eyebrow">Formação Doces Exclusivos</span>
+    <h1>Histórias reais de<br><em>transformação</em></h1>
+    <p class="hero-desc">Alunas que confiaram no método e hoje vivem da confeitaria com orgulho, segurança e faturamento real.</p>
+    <div class="ornament">
+      <span class="ornament-line"></span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span class="ornament-line"></span>
+    </div>
+  </header>
+  <section class="grid-section">
+    <div class="grid" id="pub-grid"></div>
+  </section>
+  <footer><p>Formação Doces Exclusivos &nbsp;·&nbsp; docesexclusivos.com.br</p></footer>
+</div>
+
+<!-- ════════════════════════════════
+     ADMIN
+════════════════════════════════ -->
+<div id="admin-page">
+
+  <div id="admin-login">
+    <div class="login-card">
+      <h2>Admin <em style="color:var(--rosa)">FDE</em></h2>
+      <p>Banco de depoimentos · acesso restrito</p>
+      <input type="password" id="lpw" placeholder="Senha">
+      <button class="btn-login" onclick="doLogin()">Entrar</button>
+      <p class="login-error hidden" id="lerr">Senha incorreta.</p>
+    </div>
+  </div>
+
+  <div id="admin-panel">
+    <div class="admin-header">
+      <span class="admin-logo">Doces <em>Exclusivos</em> · Admin</span>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" onclick="setMode('view')">← Página pública</button>
+        <button class="btn btn-ghost btn-sm" onclick="doLogout()">Sair</button>
+      </div>
+    </div>
+
+    <div class="admin-body">
+
+      <!-- FORM ADICIONAR -->
+      <div class="form-card">
+        <h3>Adicionar depoimento</h3>
+        <div class="frow">
+          <div class="fgroup"><label>Nome da aluna</label><input id="f-nome" type="text" placeholder="Ex: Vanessa Reis"></div>
+          <div class="fgroup"><label>Localização</label><input id="f-local" type="text" placeholder="Ex: Maranhão"></div>
+        </div>
+        <div class="frow full">
+          <div class="fgroup"><label>Resumo do depoimento</label><textarea id="f-resumo" placeholder="O que ela conquistou, como mudou sua vida..."></textarea></div>
+        </div>
+        <div class="frow full">
+          <div class="fgroup">
+            <label>Tipo de mídia</label>
+            <div class="toggle-row">
+              <button id="f-tyt" class="active" onclick="setFType('youtube')">▶ Vídeo YouTube</button>
+              <button id="f-timg" onclick="setFType('image')">🖼 Print / Imagem</button>
+            </div>
+          </div>
+        </div>
+        <div id="f-yt-field" class="frow full">
+          <div class="fgroup">
+            <label>Link do YouTube</label>
+            <input id="f-yturl" type="text" placeholder="https://youtu.be/... ou ?v=...">
+            <span class="field-hint">Cole o link completo — o ID é extraído automaticamente.</span>
+          </div>
+        </div>
+        <div id="f-img-field" class="frow full hidden">
+          <div class="fgroup">
+            <label>URL da imagem / print</label>
+            <input id="f-imgurl" type="text" placeholder="https://... (link direto para a imagem)">
+            <span class="field-hint">Suba no Imgur ou qualquer hospedagem e cole o link aqui.</span>
+          </div>
+        </div>
+        <div class="form-actions"><button class="btn btn-primary" onclick="addCard()">+ Adicionar</button></div>
+      </div>
+
+      <!-- LISTA -->
+      <p class="section-label">Depoimentos cadastrados (<span id="cnt">0</span>)</p>
+      <div class="admin-list" id="adm-list"></div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDIÇÃO -->
+<div id="modal-bg">
+  <div id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Editar depoimento</h3>
+    <div class="frow">
+      <div class="fgroup"><label>Nome</label><input id="e-nome" type="text"></div>
+      <div class="fgroup"><label>Localização</label><input id="e-local" type="text"></div>
+    </div>
+    <div class="frow full" style="margin-bottom:12px">
+      <div class="fgroup"><label>Resumo</label><textarea id="e-resumo"></textarea></div>
+    </div>
+    <div class="frow full" style="margin-bottom:12px">
+      <div class="fgroup">
+        <label>Tipo de mídia</label>
+        <div class="toggle-row">
+          <button id="e-tyt" class="active" onclick="setEType('youtube')">▶ Vídeo YouTube</button>
+          <button id="e-timg" onclick="setEType('image')">🖼 Print / Imagem</button>
+        </div>
+      </div>
+    </div>
+    <div id="e-yt-field" class="frow full">
+      <div class="fgroup"><label>Link YouTube</label><input id="e-yturl" type="text"></div>
+    </div>
+    <div id="e-img-field" class="frow full hidden">
+      <div class="fgroup"><label>URL da imagem</label><input id="e-imgurl" type="text"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveEdit()">Salvar alterações</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const PASS = 'amme2026';
+let cards = [];
+let editId = null;
+let fType = 'youtube';
+let eType = 'youtube';
+
+const SEED = [
+  {id:1,nome:'Vanessa Reis',local:'Maranhão',resumo:'Concilia a rotina num banco de segunda a sexta com a confeitaria e hoje fatura mais de R$ 6 mil/mês com doces personalizados em pasta de leite em pó.',tipo:'youtube',ytid:'vQDQfugkWCo'},
+  {id:2,nome:'Kimmye Luisa',local:'São Paulo',resumo:'Começou do zero, com bebê pequena no colo, e já na primeira encomenda fechou R$ 1.400 — além de receber um elogio que emocionou até ela.',tipo:'youtube',ytid:'BvMh0nUemt0'},
+  {id:3,nome:'Mayra',local:'Minas Gerais',resumo:'Começou fazendo doces para a festa do filho para economizar. Hoje atende mais de 10 festas por semana, tem seu próprio ateliê e é uma das Especialistas mais inspiradoras da Formação.',tipo:'youtube',ytid:'nSSEG9C26zk'},
+  {id:4,nome:'Beatriz Nordini',local:'Interior de SP',resumo:'Entrou cheia de receios e insegurança. Saiu faturando mais de R$ 10 mil em um único mês — com segurança, identidade e resultado real.',tipo:'youtube',ytid:'_KhUlL5TCSI'},
+  {id:5,nome:'Isis',local:'Rio Grande do Norte',resumo:'Já fazia doces, mas tudo igual a todo mundo. Depois da Formação, a pasta de leite em pó virou diferencial e hoje ela faz parte do seleto grupo que fatura mais de R$ 10 mil/mês na confeitaria.',tipo:'youtube',ytid:'_KhUlL5TCSI'},
+  {id:6,nome:'Patrícia',local:'Minas Gerais',resumo:'Mãe solo, foi demitida e encontrou na confeitaria o caminho para sustentar a casa. Hoje fatura mais de R$ 4 mil/mês e se tornou referência na sua cidade.',tipo:'youtube',ytid:'JB38QYcbnQw'}
+];
+
+function load(){try{const r=localStorage.getItem('fde_dep');if(r){cards=JSON.parse(r);return;}}catch(e){}cards=JSON.parse(JSON.stringify(SEED));save();}
+function save(){try{localStorage.setItem('fde_dep',JSON.stringify(cards));}catch(e){}}
+function nid(){return cards.length?Math.max(...cards.map(c=>c.id))+1:1;}
+function ytId(u){if(!u)return'';const m=u.match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{11})/);return m?m[1]:u.trim().slice(-11);}
+function toast(msg,ok=true){const t=document.getElementById('toast');t.textContent=msg;t.style.background=ok?'#2d7a5f':'#a32d2d';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300);}
+
+function setMode(m){
+  document.getElementById('view-page').style.display=m==='view'?'block':'none';
+  document.getElementById('admin-page').style.display=m==='admin'?'block':'none';
+  document.getElementById('btn-view').classList.toggle('active',m==='view');
+  document.getElementById('btn-admin').classList.toggle('active',m==='admin');
+  if(m==='view')renderPub();
+}
+
+function renderPub(){
+  const g=document.getElementById('pub-grid');
+  if(!cards.length){g.innerHTML='<p class="empty-state">Nenhum depoimento ainda.</p>';return;}
+  g.innerHTML=cards.map((c,i)=>{
+    const media=c.tipo==='youtube'
+      ?`<div class="media-wrap"><span class="media-tag">Vídeo</span><iframe src="https://www.youtube.com/embed/${c.ytid}" title="${c.nome}" allowfullscreen loading="lazy"></iframe></div>`
+      :`<div class="media-wrap"><span class="media-tag">Print</span><img src="${c.imgurl||''}" alt="${c.nome}" loading="lazy"></div>`;
+    return`<article class="card" style="animation-delay:${(i*.05+.05).toFixed(2)}s">${media}<div class="card-body"><div class="card-meta"><span class="badge-fde">Aluna FDE</span><span class="badge-local">${c.local||''}</span></div><p class="card-nome">${c.nome||''}</p><p class="card-resumo">${c.resumo||''}</p></div></article>`;
+  }).join('');
+}
+
+function renderAdm(){
+  document.getElementById('cnt').textContent=cards.length;
+  const l=document.getElementById('adm-list');
+  if(!cards.length){l.innerHTML='<p style="color:var(--admin-suave);font-size:13px;text-align:center;padding:2rem">Nenhum depoimento ainda.</p>';return;}
+  l.innerHTML=cards.map(c=>{
+    const thumb=c.tipo==='youtube'
+      ?`<div class="item-thumb"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>`
+      :`<div class="item-thumb">${c.imgurl?`<img src="${c.imgurl}" alt="">`:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zm-10-6l-3 4h10l-4-5-3 4z"/></svg>'}</div>`;
+    return`<div class="admin-item">${thumb}<div class="item-info"><p class="item-name">${c.nome||'–'}</p><div class="item-meta"><span>${c.local||'–'}</span><span class="meta-tag">${c.tipo==='youtube'?'▶ YouTube':'🖼 Print'}</span></div></div><div class="item-actions"><button class="btn btn-ghost btn-sm" onclick="openEdit(${c.id})">Editar</button><button class="btn btn-danger btn-sm" onclick="removeCard(${c.id})">Remover</button></div></div>`;
+  }).join('');
+}
+
+function setFType(t){fType=t;document.getElementById('f-tyt').classList.toggle('active',t==='youtube');document.getElementById('f-timg').classList.toggle('active',t==='image');document.getElementById('f-yt-field').classList.toggle('hidden',t!=='youtube');document.getElementById('f-img-field').classList.toggle('hidden',t!=='image');}
+function setEType(t){eType=t;document.getElementById('e-tyt').classList.toggle('active',t==='youtube');document.getElementById('e-timg').classList.toggle('active',t==='image');document.getElementById('e-yt-field').classList.toggle('hidden',t!=='youtube');document.getElementById('e-img-field').classList.toggle('hidden',t!=='image');}
+
+function addCard(){
+  const nome=document.getElementById('f-nome').value.trim();
+  const local=document.getElementById('f-local').value.trim();
+  const resumo=document.getElementById('f-resumo').value.trim();
+  if(!nome){toast('Preencha o nome da aluna.',false);return;}
+  const c={id:nid(),nome,local,resumo,tipo:fType};
+  if(fType==='youtube')c.ytid=ytId(document.getElementById('f-yturl').value.trim());
+  else c.imgurl=document.getElementById('f-imgurl').value.trim();
+  cards.push(c);save();renderAdm();
+  ['f-nome','f-local','f-resumo','f-yturl','f-imgurl'].forEach(id=>document.getElementById(id).value='');
+  toast('Depoimento adicionado!');
+}
+
+function removeCard(id){
+  if(!confirm('Remover este depoimento?'))return;
+  cards=cards.filter(c=>c.id!==id);save();renderAdm();toast('Removido.');
+}
+
+function openEdit(id){
+  const c=cards.find(x=>x.id===id);if(!c)return;
+  editId=id;
+  document.getElementById('e-nome').value=c.nome||'';
+  document.getElementById('e-local').value=c.local||'';
+  document.getElementById('e-resumo').value=c.resumo||'';
+  eType=c.tipo||'youtube';setEType(eType);
+  document.getElementById('e-yturl').value=c.ytid?`https://youtu.be/${c.ytid}`:'';
+  document.getElementById('e-imgurl').value=c.imgurl||'';
+  document.getElementById('modal-bg').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-bg').classList.remove('open');editId=null;}
+function saveEdit(){
+  const c=cards.find(x=>x.id===editId);if(!c)return;
+  c.nome=document.getElementById('e-nome').value.trim();
+  c.local=document.getElementById('e-local').value.trim();
+  c.resumo=document.getElementById('e-resumo').value.trim();
+  c.tipo=eType;
+  if(eType==='youtube')c.ytid=ytId(document.getElementById('e-yturl').value.trim());
+  else c.imgurl=document.getElementById('e-imgurl').value.trim();
+  save();renderAdm();closeModal();toast('Depoimento atualizado!');
+}
+document.getElementById('modal-bg').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+
+function doLogin(){
+  if(document.getElementById('lpw').value===PASS){
+    document.getElementById('admin-login').classList.add('hidden');
+    document.getElementById('admin-panel').style.display='block';
+    renderAdm();
+  }else{document.getElementById('lerr').classList.remove('hidden');document.getElementById('lpw').value='';}
+}
+function doLogout(){
+  document.getElementById('admin-panel').style.display='none';
+  document.getElementById('admin-login').classList.remove('hidden');
+  document.getElementById('lpw').value='';
+  document.getElementById('lerr').classList.add('hidden');
+  setMode('view');
+}
+document.getElementById('lpw').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+
+load();renderPub();
+</script>
+</body>
+</html>
